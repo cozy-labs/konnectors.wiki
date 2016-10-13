@@ -33,24 +33,24 @@ $ coffee dev_tools.coffee -h
 
 ```bash
 $ coffee dev_tools.coffee --init
-$ coffee dev_tools.coffee --show konnector --columns slug,lastImport
-$ coffee dev_tools.coffee --status do
+$ coffee dev_tools.coffee --show CONNECTOR --columns slug,lastImport
+$ coffee dev_tools.coffee --status CONNECTOR
 ```
 
 
 ## Init fields
 
 ```bash
-$ coffee dev_tools.coffee --change do --fields login:frank@cozycloud.cc,password:******
-$ coffee dev_tools.coffee --status do
+$ coffee dev_tools.coffee --change CONNECTOR --fields login:example@cozy.io,password:******
+$ coffee dev_tools.coffee --status CONNECTOR
 ```
 
 
 ## Import
 
 ```bash
-$ coffee dev_tools.coffee --import do
-$ coffee dev_tools.coffee --status do
+$ coffee dev_tools.coffee --import CONNECTOR
+$ coffee dev_tools.coffee --status CONNECTOR
 ```
 
 
@@ -65,5 +65,5 @@ $ coffee dev_tools.coffee --show bill --columns vendor,date,amount --widths 20,2
 
 ```bash
 $ coffee dev_tools.coffee --delete bill
-$ coffee dev_tools.coffee --delete konnector
+$ coffee dev_tools.coffee --delete CONNECTOR
 ```
