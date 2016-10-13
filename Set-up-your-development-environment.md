@@ -65,4 +65,4 @@ cd konnectors
 npm install
 ```
 
-To get more infos about the way to use these development tools, you can read [[Use-the-dev-tools-to-make-the-development-easier]](this wiki page), but for now, you are ready to [write your first konnector](Write your first connector)!
+To get more infos about the way to use these development tools, you can read [this wiki page](Use-the-dev-tools-to-make-the-development-easier), but for now, you are ready to [write your first konnector](Write your first connector)!
