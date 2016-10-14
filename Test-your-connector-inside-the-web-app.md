@@ -2,7 +2,7 @@ Once you have tested you connector with the dev tools, test it using it inside t
 
 ## Prerequisites 
 
-You need a data-system running on your system. See [here](Set-up-your-development-environment#data-system)
+You need a data-system running on your system. See [here](Set-up-your-development-environment#data-system).
 
 ## Build the app
 
