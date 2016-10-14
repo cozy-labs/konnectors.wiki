@@ -80,5 +80,4 @@ $ coffee dev_tools.coffee --show bill --columns vendor,date,amount --widths 20,2
 
 ```
 $ coffee dev_tools.coffee --delete bill
-$ coffee dev_tools.coffee --delete CONNECTOR
 ```
