@@ -1,4 +1,4 @@
-Once you have tested you connector with the dev tools, test it as if you were using it inside the app.
+Once you have tested you connector with the dev tools, test it using it inside the app.
 
 ## Prerequisites 
 
