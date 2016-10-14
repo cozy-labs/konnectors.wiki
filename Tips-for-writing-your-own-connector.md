@@ -15,9 +15,13 @@ Another lead, although requiring much more technical knowledge, is to have a loo
 
 > ⚠️ This section is still being written
 > 
-> * Firefox networking tool, sites mobiles, apps
+> * Firefox networking tool
 
-Now that you understand better how the konnector architecture works, we'll explain better the basics of web scrapping.
+Now that you understand better how the konnector architecture works, we'll explain better the basics of web scraping. Scraping a webpage simply means your connector will download the actual HTML content of the regular website, and you will be able to query HTML tags from it, with a jQuery-like syntax, using [cheerio](https://github.com/cheeriojs/cheerio). Basic knowledge of HTTP and HTML will help you a lot if you are to go this way.
+
+First, the website you are scraping is likely to have a login form, that should be filled in before accessing the data. Your connector should then mimmick this, and "fill in" the login form as if it were you. The easiest way to do it is to go with your browser to the login form (note the URL as you will have to use it in your connector).
+
+
 
 The first step is to login like if you were the user. For that you must go to the target login page and activate your browser network watcher (ctrl+shift+Q in Firefox). Then simply login into your target website. You will see in the network watcher query list a POST query that performs the login action. So to allow your konnector to fetch user information you will have to mimic this request. The analyze of the network watcher will give you the target url for login and the required fields required. 
 Ex: For the Free website the login url is `https://subscribe.free.fr/login/login.pl` and the required fields are `pass` and `login`.
