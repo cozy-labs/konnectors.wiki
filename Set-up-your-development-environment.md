@@ -4,7 +4,9 @@ Can't wait to have your data automatically stored in your tools? You're in the r
 
 * [Node.js](#nodejs-4) >= 4.0
 * [Coffeescript](#coffeescript-runtime) (to run the dev tools)
-* [cozy-dev](#cozy-dev) (cozy development environment)
+* [Data-system](#data-system)
+  * [cozy-dev](#cozy-dev) (cozy development environment)
+  * [cozy-data-system-dev](#cozy-data-system-dev) (standalone `data-system`)
 * [The Konnectors sources](#konnector-source)
 
 
@@ -42,13 +44,31 @@ For that simply install it with your distribution packages or the following comm
 npm install coffee-script -g
 ```
 
+### Data-system
 
-### Cozy-dev
+You need an instance of the data-system running on your system to be able to test and develop a connector. Two possibilities exist : 
 
-The easiest way to test and run your konnectors is to use the [cozy development environment](https://dev.cozy.io/#set-up-the-development-environment).
+* Use the `cozy-dev` virtual machine, it will allow you to have persistent data and a full cozy-stack.
+* Use the `cozy-data-system-dev` simplified data-system. The data are then not persistent if you stop the process, but it is enough for developing a new connector.
+
+#### Cozy-dev
+
+An easy way to test and run your konnectors is to use the [cozy development environment](https://dev.cozy.io/#set-up-the-development-environment).
 
 Once you have your development VM up and running, you can proceed. Remember to start again the VM (`cozy-dev vm:start` before coming back to work on Konnectors).
 
+#### Cozy-data-system-dev
+
+An even easier way is to use a locally operated data-system : 
+
+* Install the cozy-data-system-dev package globally  
+```
+$ sudo npm install -g cozy-data-system-dev
+```
+* Run it in its own terminal  
+```
+$ cozy-data-system-dev
+```
 
 ### Konnectors Source
 
