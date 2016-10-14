@@ -18,6 +18,9 @@ You are now ready to use the dev tool.
 Repeat these steps each time you want to use the dev tool
 
 ## Usage
+Note: you can also use the locally installed CoffeeScript runtime : 
+`$ ./node_modules/.bin/coffee dev_tools.coffee`
+
 
 ```
 $ coffee dev_tools.coffee -h
