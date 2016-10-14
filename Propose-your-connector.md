@@ -2,10 +2,10 @@ When your connector is complete, we guess that you would like to propose it to t
 
 * Fork the official repository.
 * Develop your connector.
-* Run the tests (`npm run lint` in you repo)
+* Run the tests (`npm run test` in you repo)
 * Fix the linting errors if necessary
 * Push the code of your connector on the forked version of the repository.
-* Open a pull request on the main repository.
+* Open a pull request on the `master` branch of the main repository.
 * Discuss with the Cozy reviewer and apply required changes.
 * Get your PR accepted.
 * Wait for the new version of Konnectors and see your connector released!
