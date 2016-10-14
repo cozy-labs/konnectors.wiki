@@ -6,6 +6,16 @@ To run the dev tool just launch the `dev_tools.coffee` script with the Coffeescr
 $ coffee dev_tools.coffee [...]
 ```
 
+## Before using the dev tool
+
+- Ensure a data-system is running on your system
+  - Either by running `cozy-data-system-dev` in another terminal, and leave it launched
+  - If you have the `cozy-dev` virtual machine installed on your system, run `cozy-dev vm:start` in the same folder you run `cozy-dev vm:init` (in this folder you can find the file `VagrantFile`
+- Install the dependencies of the application by typing `npm install` in the application folder
+- Initialize your setup by running `coffee dev_tools.coffee --init`
+
+You are now ready to use the dev tool.
+Repeat these steps each time you want to use the dev tool
 
 ## Usage
 
