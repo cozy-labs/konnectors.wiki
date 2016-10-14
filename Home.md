@@ -4,7 +4,8 @@
 2. [[Write your first connector]]
 3. [[Tips for writing your own connector]]
 4. [[Use the dev tools to make the development easier]]
-5. [[Propose your connector]]
+5. [[Test your connector inside the web app]]
+6. [[Propose your connector]]
 
 
 ## Code snippets
