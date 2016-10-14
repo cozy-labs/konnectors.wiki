@@ -6,7 +6,7 @@ There are a few places to look for the data, and you should choose the first one
 
 First, the service you want to get data from might offer an API. This is typically the case for [Github](https://developer.github.com/v3/) (and most of tech companies), but sometimes it may be quite hidden or obscure, such as for [Trainline](https://github.com/cozy-labs/konnectors/blob/master/server/konnectors/captain_train.js). If you can find and use an API, this is the best option as it is definitely the most reliable way of fetching data.
 
-If this is not the case, you should consider [scraping the website](). If you are going this way, you should compare all the available versions of the website (typically both the desktop and mobile versions of the website). In particular, there may be captchas on the desktop version, which will not be on the mobile version. As scraping past captchas is hard, you should consider using the mobile version in such a case.
+If this is not the case, you should consider [scraping the website](#scrap-a-webpage). If you are going this way, you should compare all the available versions of the website (typically both the desktop and mobile versions of the website). In particular, there may be captchas on the desktop version, which will not be on the mobile version. As scraping past captchas is hard, you should consider using the mobile version in such a case.
 
 Another lead, although requiring much more technical knowledge, is to have a look at the mobile app for this service, if any app is available. This app may be quite easy to analyze and it may help you discover an hidden API or another fetching logic which will be easier and more reliable than the scraping way.
 
