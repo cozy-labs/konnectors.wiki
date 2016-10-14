@@ -68,17 +68,20 @@ Once you're done with the parsing, you can save the bill data to database.
 
 ### Request an API
 
-If the target vendor did his job well, it provides an API. This makes things simpler to fetch the user data. Now you need to refer to the vendor API documentation to see what you could do. Most of API are JSON-based. For this job we recommend the use of `request-json` which is better to request APIs than `request`.
+If the target vendor did his job well, it provides an API. This makes it really easier to fetch the user data. Now you need to refer to the vendor API documentation to see what you could do. Most of API are JSON-based, and if this is the case we recommend the use of `request-json` which simplify a lot the `request` logic when working with JSON APIs.
 
-Many APIs simply requires a basic authentification. Here is an example to connect on Github that will show you how to set auth and query a page with the Github API.
+Many APIs simply requires a basic authentification. Here is a typical example to connect on Github that will show you how authenticate and query a page with the Github API.
 
 ```javascript
+# Create a requestJson client
 var client = requestJson.createClient('https://api.github.com');
 
+# Set authentication
 var username = requiredFields.login;
 var pass = requiredFields.password;
 client.setBasicAuth(username, pass);
 
+# Fetch the page and get parsed data from JSON response
 var path = 'users';
 client.get(path, function (err, res, users) {
    console.log(users);
