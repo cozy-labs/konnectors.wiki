@@ -6,6 +6,11 @@ To run the dev tool just launch the `dev_tools.coffee` script with the Coffeescr
 $ coffee dev_tools.coffee [...]
 ```
 
+Note: you can also use the locally installed CoffeeScript runtime (you need to run `npm install` first) : 
+```
+$ ./node_modules/.bin/coffee dev_tools.coffee [...]
+```
+
 ## Before using the dev tool
 
 - Ensure a data-system is running on your system
@@ -18,9 +23,6 @@ You are now ready to use the dev tool.
 Repeat these steps each time you want to use the dev tool
 
 ## Usage
-Note: you can also use the locally installed CoffeeScript runtime : 
-`$ ./node_modules/.bin/coffee dev_tools.coffee`
-
 
 ```
 $ coffee dev_tools.coffee -h
