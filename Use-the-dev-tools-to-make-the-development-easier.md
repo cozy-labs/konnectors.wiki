@@ -6,21 +6,20 @@ To run the dev tool just launch the `dev_tools.coffee` script with the Coffeescr
 $ coffee dev_tools.coffee [...]
 ```
 
-Note: you can also use the locally installed CoffeeScript runtime (you need to run `npm install` first) : 
+_Note_: you can also use the locally installed CoffeeScript runtime (you need to run `npm install` first) : 
 ```
 $ ./node_modules/.bin/coffee dev_tools.coffee [...]
 ```
 
-## Before using the dev tool
+## Before using the dev tools
 
-- Ensure a data-system is running on your system
-  - Either by running `cozy-data-system-dev` in another terminal, and leave it launched
-  - If you have the `cozy-dev` virtual machine installed on your system, run `cozy-dev vm:start` in the same folder you run `cozy-dev vm:init` (in this folder you can find the file `VagrantFile`
-- Install the dependencies of the application by typing `npm install` in the application folder
-- Initialize your setup by running `coffee dev_tools.coffee --init`
+* Ensure a data-system is running on your system
+  * Either by running `cozy-data-system-dev` in another terminal, and leave it running
+  * Or by running `cozy-dev` (`cozy-dev vm:start` in the same folder you run `cozy-dev vm:init` which is a folder with a file `VagrantFile`)
+* Install the dependencies of the application by typing `npm install` in the application folder
+* Initialize your setup by running `coffee dev_tools.coffee --init`
 
-You are now ready to use the dev tool.
-Repeat these steps each time you want to use the dev tool
+You are now ready to use the dev tools. You should repeat these steps each time you want to use the dev tools.
 
 ## Usage
 
@@ -46,17 +45,46 @@ $ coffee dev_tools.coffee -h
 
 ## Init
 
+You should run the `init` command whenever you update the models, create new requests or relaunch a non-persistent `cozy-data-system-dev`. It will update the database to match the current Konnectors status.
+
 ```
 $ coffee dev_tools.coffee --init
-$ coffee dev_tools.coffee --show CONNECTOR --columns slug,lastImport
+```
+
+_Note_: You may get a bunch of 
+
+> warn - Cozy DB | Warning : cast ignored property 'name' on 'ClassFromGetModel'
+
+when running the `init` command. This simply means the model in database has some fields which are not replicated in the model defined in Konnectors, and you can simply ignore it as long as you did not touch anything model related.
+
+## Status
+
+Then, you can get the status of your Konnectors install.
+
+```
+$ coffee dev_tools --status
+```
+
+Or get the status from a single connector:
+
+```
 $ coffee dev_tools.coffee --status CONNECTOR
 ```
+
+This will list all available fields for this connector, and dump status (last success etc).
 
 
 ## Init fields
 
+Once you checked your connector is working and fields are correctly listed, you can set some values for these fields:
+
 ```
 $ coffee dev_tools.coffee --change CONNECTOR --fields login:example@cozy.io,password:******
+```
+
+and check that they are indeed taken into account and saved in database:
+
+```
 $ coffee dev_tools.coffee --status CONNECTOR
 ```
 
