@@ -10,7 +10,16 @@ All the logic will be contained in one file. To add your connector, you have to 
 
 In this guide, we will walk you through the steps to get your first connector to fetch Bills from a fictitious website "MyAwesomeWebsite".
 
-First, you will need to add a `myawesomewebsite.js` file to the [Konnectors folder](https://github.com/cozy-labs/konnectors/tree/master/server/konnectors). Your file should follow a specific structure to work properly. A typical connector file is divided in 3 parts:
+First, you will need to add a `myawesomewebsite.js/coffee` file to the [Konnectors folder](https://github.com/cozy-labs/konnectors/tree/master/server/konnectors).
+
+The name of the file shall follow this convention: 
+* if the connector is written in coffeescript, the name of the file should equal the slug included in the [connector description](#konnector-definition)
+* if the connector is written in javascript, the name of the file should equal the name included in the [connector description](#konnector-definition) where: 
+  * capital letters are replaced by lower case ones
+  * spaces are replaced by '_'
+* the name shall never contain a '.'
+
+Your file should follow a specific structure to work properly. A typical connector file is divided in 3 parts:
 
 1. dependency declaration
 2. connector description 
@@ -32,7 +41,7 @@ const request = require('request');
 const cheerio = require('cheerio');
 ```
 
-`baseKonnector` is the base declaration of a konnector, which you should extend. It is mandatory. The other dependencies listed above are the most commonly used. You sould crosscheck with your needs and import only libraries you need. Here is why these libs might be interesting for your connector:
+`baseKonnector` is the base declaration of a konnector, which you should extend. It is mandatory if you want to write a javascript konnector. The other dependencies listed above are the most commonly used. You sould crosscheck with your needs and import only libraries you need. Here is why these libs might be interesting for your connector:
 
 * [async](https://github.com/caolan/async) to run some operations asynchronously.
 * [moment](http://momentjs.com/) will ease date management a lot.
@@ -57,13 +66,19 @@ The application needs a definition for your Konnector, composed of:
     <dd>the website of the vendor related to the konnector. A link to the website is displayed to the user so that he can check he is providing the good credentials. This link is just displayed for info and not used at all for any fetching operation</dd>
 
     <dt>models</dt>
-    <dd>list of models used by the konnector (we just link previously declared models to the konnector). For more information about models, head over to <a href="https://dev.cozy.io/#main-document-types">the Cozy developper doc</a>. A list of available models in Konnectors is available <a href="https://github.com/cozy-labs/konnectors/tree/master/server/models">here</a>.</dd>
+    <dd>In `javascript`: array of models used by the konnector. In `coffeescript` a Map of models. In any case, we just link previously declared models to the konnector. For more information about models, head over to <a href="https://dev.cozy.io/#main-document-types">the Cozy developper doc</a>. A list of available models in Konnectors is available <a href="https://github.com/cozy-labs/konnectors/tree/master/server/models">here</a>.</dd>
 
     <dt>fields</dt>
     <dd>map of fields offered to the user for configuration of this connector (see below for a detailed list of available fields types)</dd>
 
     <dt>fetchOperations</dt>
-    <dd>list of operations to perform in order to fetch data on the target website</dd>
+    <dd>array of operations to perform in order to fetch data on the target website. The operations are listed in the order they should be applied</dd>
+
+   <dt>slug</slug>
+   <dd>The declaration of the slug is only necessary for coffescript connectors. For the javascript one, this field is calculated by the `baseKonnector` library. If declared, it must equal the file name of the connector</dd>
+
+   <dt>customView</dt>
+   <dd>_⚠️ This section is still being written_</dd>
 </dl>
 
 In our example connector, the base description would be:
@@ -285,7 +300,7 @@ This layer will persist data as a Cozy document for each entries listed in the `
 * `log`: a `printit` logger. See the [printit documentation](https://github.com/cozy/printit#it-began-with-a-consolelog) for details
 * `model`: a model object used to save data.
 * `suffix`: added to filename. This allows you to omit the "vendor" property on your bill object.
-* `tags`: to apply to created files
+* `tags`: array of tags to apply to created files
 
 ####### Example
 
@@ -302,7 +317,7 @@ saveDataAndFile(log, Bill, 'github', ['bill']))
 
 This layer is **specific** to **bill** data. It takes entries stored in the `fetched` field of the `entries` object. Then for each entry it will look for an operation that could match this entry. Once found, it attaches a binary to the bank operation. It's the same binary that is attached to the corresponding file object. 
 
-The criterias to find a matching operation are:
+The criteria to find a matching operation are:
 
 * Operation label should contain one of the identifiers given in parameter.
 * The date should be between (bill date - dateDelta) and (bill date + dateDelta). Where dateDelta is given as a parameter and is in days.
