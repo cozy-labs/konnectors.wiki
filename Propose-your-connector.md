@@ -2,7 +2,7 @@ When your connector is complete, we guess that you would like to propose it to t
 
 * Fork the official repository.
 * Develop your connector.
-* Run the tests (`npm test` in you repo)
+* Run the tests (`npm test` in your repo)
 * Fix the linting errors if necessary
 * Push the code of your connector on the forked version of the repository.
 * Open a pull request on the `master` branch of the main repository.
