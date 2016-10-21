@@ -68,7 +68,15 @@ The application needs a definition for your Konnector, composed of:
     <dd>the website of the vendor related to the konnector. A link to the website is displayed to the user so that he can check he is providing the good credentials. This link is just displayed for info and not used at all for any fetching operation</dd>
 
     <dt>models</dt>
-    <dd>In `javascript`: array of models used by the konnector. In `coffeescript` a Map of models. In any case, we just link previously declared models to the konnector. For more information about models, head over to <a href="https://dev.cozy.io/#main-document-types">the Cozy developper doc</a>. A list of available models in Konnectors is available <a href="https://github.com/cozy-labs/konnectors/tree/master/server/models">here</a>.</dd>
+    <dd>In `javascript`: array of models used by the konnector. In `coffeescript` a Map of models. In any case, we just link previously declared models to the konnector. For more information about models, head over to <a href="https://dev.cozy.io/#main-document-types">the Cozy developper doc</a>. A list of available models in Konnectors is available <a href="https://github.com/cozy-labs/konnectors/tree/master/server/models">here</a>.
+
+For each model you need, don't forget to require them, example:
+<pre class="highlight highlight-source-js">
+<code>
+const Bill = require('../models/bill');
+</code>
+</pre>
+</dd>
 
     <dt>fields</dt>
     <dd>map of fields offered to the user for configuration of this connector (see below for a detailed list of available fields types)</dd>
