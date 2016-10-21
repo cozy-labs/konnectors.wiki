@@ -350,14 +350,13 @@ linkBankOperation({
 
 To translate the description (or any other field) of your connector, you will need to add a locale key in each of the files in `client/app/locales`.
 
-The key is `konnector description slug` where [*slug* is your connector's slug](#filename-nomenclature)
+The key is `konnector description slug` where [*slug* is your connector's slug](#filename-nomenclature).
 
 Example:
 
 ```
 'konnector description myawesomewebsite': 'Download all your bills from MyAwesomeWebsite Free. This konnector requires the Files application to store the bill PDF files.'
 ```
-
 
 
 Please go on with the advanced [tips for writing your own connector](Tips for writing your own connector).
