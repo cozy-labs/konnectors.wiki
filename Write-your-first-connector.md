@@ -21,9 +21,10 @@ The name of the file shall equal the name included in the [connector description
 * the name shall never contain a '.'
 
 You can check that your filename follows the convention with [cozy-slug](https://github.com/cozy/cozy-slug):
+
 ```js
 var slugify = require('cozy-slug');
-expect(YOUR_CONNECTOR'S_FILENAME).to.be.eql(slugify(YOUR_CONNECTOR'S_NAME));
+expect(FILENAME_OF_YOUR_CONNECTOR).to.be.eql(slugify(NAME_OF_YOUR_CONNECTOR));
 ```
 
 ## Structure
