@@ -20,6 +20,14 @@ The name of the file shall equal the name included in the [connector description
 * spaces are replaced by '_'
 * the name shall never contain a '.'
 
+You can check that your filename follows the convention with [cozy-slug](https://github.com/cozy/cozy-slug):
+```js
+var slugify = require('cozy-slug');
+expect(YOUR_CONNECTOR'S_FILENAME).to.be.eql(slugify(YOUR_CONNECTOR'S_NAME));
+```
+
+## Structure
+
 Your file should follow a specific structure to work properly. A typical connector file is divided in 3 parts:
 
 1. dependency declaration
@@ -67,7 +75,7 @@ The application needs a definition for your Konnector, composed of:
     <dd>the website of the vendor related to the konnector. A link to the website is displayed to the user so that he can check he is providing the good credentials. This link is just displayed for info and not used at all for any fetching operation</dd>
 
     <dt>models</dt>
-    <dd>In `javascript`: array of models used by the konnector. In `coffeescript` a Map of models. In any case, we just link previously declared models to the konnector. For more information about models, head over to <a href="https://dev.cozy.io/#main-document-types">the Cozy developper doc</a>. A list of available models in Konnectors is available <a href="https://github.com/cozy-labs/konnectors/tree/master/server/models">here</a>.
+    <dd>In `javascript`: array of models used by the konnector. In any case, we just link previously declared models to the konnector. For more information about models, head over to <a href="https://dev.cozy.io/#main-document-types">the Cozy developper doc</a>. A list of available models in Konnectors is available <a href="https://github.com/cozy-labs/konnectors/tree/master/server/models">here</a>.
 
 For each model you need, don't forget to require them, example:
 <pre class="highlight highlight-source-js">
@@ -82,9 +90,6 @@ const Bill = require('../models/bill');
 
     <dt>fetchOperations</dt>
     <dd>array of operations to perform in order to fetch data on the target website. The operations are listed in the order they should be applied</dd>
-
-   <dt>slug</slug>
-   <dd>The declaration of the slug is only necessary for coffescript connectors. For the javascript one, this field is calculated by the `baseKonnector` library. If declared, it must equal the file name of the connector</dd>
 
    <dt>customView</dt>
    <dd>_⚠️ This section is still being written_</dd>
@@ -357,7 +362,7 @@ linkBankOperation({
 
 To translate the description (or any other field) of your connector, you will need to add a locale key in each of the files in `client/app/locales`.
 
-The key is `konnector description slug` where [*slug* is your connector's slug](#filename-nomenclature).
+The key is `konnector description slug` where [*slug* is your connector's filename](#filename-nomenclature).
 
 Example:
 
