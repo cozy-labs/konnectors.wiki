@@ -12,7 +12,6 @@ In this guide, we will walk you through the steps to get your first connector to
 ## Filename nomenclature
 
 First, you will need to add a `myawesomewebsite.js` file to the [Konnectors folder](https://github.com/cozy-labs/konnectors/tree/master/server/konnectors) which is `server/konnectors`.
-.
 
 The name of the file shall equal the name included in the [connector description](#konnector-definition) and follow this convention: 
 
@@ -76,7 +75,7 @@ The application needs a definition for your Konnector, composed of:
     <dd>the website of the vendor related to the konnector. A link to the website is displayed to the user so that he can check he is providing the good credentials. This link is just displayed for info and not used at all for any fetching operation</dd>
 
     <dt>models</dt>
-    <dd>In `javascript`: array of models used by the konnector. In any case, we just link previously declared models to the konnector. For more information about models, head over to <a href="https://dev.cozy.io/#main-document-types">the Cozy developper doc</a>. A list of available models in Konnectors is available <a href="https://github.com/cozy-labs/konnectors/tree/master/server/models">here</a>.
+    <dd>An array of models used by the konnector. In any case, we just link previously declared models to the connector. For more information about models, head over to <a href="https://dev.cozy.io/#main-document-types">the Cozy developer documentation</a>. A list of available models in Konnectors is available <a href="https://github.com/cozy-labs/konnectors/tree/master/server/models">here</a>.
 
 For each model you need, don't forget to require them, example:
 <pre class="highlight highlight-source-js">
@@ -84,7 +83,7 @@ For each model you need, don't forget to require them, example:
 const Bill = require('../models/bill');
 </code>
 </pre>
-</dd>
+    </dd>
 
     <dt>fields</dt>
     <dd>map of fields offered to the user for configuration of this connector (see below for a detailed list of available fields types)</dd>
