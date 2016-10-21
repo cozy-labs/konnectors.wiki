@@ -6,7 +6,7 @@ Fetched data are stored in your Cozy with the aim to be reused by other applicat
 
 Adding a connector doesn't require to understand the full Cozy app architecture. You only need to be familiar with the asynchronous programming of Node.js.
 
-All the logic will be contained in one file. To add your connector, you have to add this file to the [Konnectors folder](https://github.com/cozy-labs/konnectors/tree/master/server/konnectors).
+All the logic will be contained in one file. To add your connector, you have to add this file to the [Konnectors folder](https://github.com/cozy-labs/konnectors/tree/master/server/konnectors) which is `server/konnectors`.
 
 In this guide, we will walk you through the steps to get your first connector to fetch Bills from a fictitious website "MyAwesomeWebsite".
 
