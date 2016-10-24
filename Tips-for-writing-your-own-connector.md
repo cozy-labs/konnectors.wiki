@@ -16,7 +16,9 @@ Another lead, although requiring much more technical knowledge, is to have a loo
 First, the website you are scraping is likely to have a login form, that should be filled in before accessing the data. Your connector should then mimmick this, and "fill in" the login form as if it were you. The easiest way to do it is to go with your browser to the login form (note the URL as you will have to use it in your connector) and log in while watching the `POST` requests sent using your browser network inspector (`Ctrl + Shift + Q` to open it in Firefox for instance). This is the request you will have to mimmick.
 
 Typically, if you try to login on [the Free Mobile website](https://mobile.free.fr/moncompte/), you will see something like this:
+
 ![FreeMobile POST request](https://lut.im/vNnkEfgaGS/zoazDPV5jpI6hsLk.png)
+
 
 Which means you will have to send the `token`, `login_abo` and `password_abo` fields. Note that in this particular case, the fields sent in the `POST` request to perform login do **not** exactly match the user credentials (they are derived from user credentials actually), and your connector should reimplement this derivation logic, as the [FreeMobile connectors does](https://github.com/cozy-labs/konnectors/blob/master/server/konnectors/freemobile.coffee#L118-L220).
 
