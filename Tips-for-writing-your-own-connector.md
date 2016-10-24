@@ -13,62 +13,73 @@ Another lead, although requiring much more technical knowledge, is to have a loo
 
 ### Scrap a webpage
 
-> ⚠️ This section is still being written
-> 
-> * Firefox networking tool
+First, the website you are scraping is likely to have a login form, that should be filled in before accessing the data. Your connector should then mimmick this, and "fill in" the login form as if it were you. The easiest way to do it is to go with your browser to the login form (note the URL as you will have to use it in your connector) and log in while watching the `POST` requests sent using your browser network inspector (`Ctrl + Shift + Q` to open it in Firefox for instance). This is the request you will have to mimmick.
 
-Now that you understand better how the konnector architecture works, we'll explain better the basics of web scraping. Scraping a webpage simply means your connector will download the actual HTML content of the regular website, and you will be able to query HTML tags from it, with a jQuery-like syntax, using [cheerio](https://github.com/cheeriojs/cheerio). Basic knowledge of HTTP and HTML will help you a lot if you are to go this way.
-
-First, the website you are scraping is likely to have a login form, that should be filled in before accessing the data. Your connector should then mimmick this, and "fill in" the login form as if it were you. The easiest way to do it is to go with your browser to the login form (note the URL as you will have to use it in your connector).
+Typically, if you try to login on [the Free Mobile website](https://mobile.free.fr/moncompte/), you will see something like this:
 
 
+Which means you will have to send the `token`, `login_abo` and `password_abo` fields. Note that in this particular case, the fields sent in the `POST` request to perform login do **not** exactly match the user credentials (they are derived from user credentials actually), and your connector should reimplement this derivation logic, as the [FreeMobile connectors does](https://github.com/cozy-labs/konnectors/blob/master/server/konnectors/freemobile.coffee#L118-L220).
 
-The first step is to login like if you were the user. For that you must go to the target login page and activate your browser network watcher (ctrl+shift+Q in Firefox). Then simply login into your target website. You will see in the network watcher query list a POST query that performs the login action. So to allow your konnector to fetch user information you will have to mimic this request. The analyze of the network watcher will give you the target url for login and the required fields required. 
-Ex: For the Free website the login url is `https://subscribe.free.fr/login/login.pl` and the required fields are `pass` and `login`.
-
-With that information, you can now use the `request` library to send a POST request to the login page. Don't forget to activate the cookie jar. It's an option that makes `request` store session information.
+Once you know which request you should perform, you can use the `request` JS library to actually log in your connector. Do not forget to activate the cookie jar, which is an option that makes `request` store cookies (and then, session information) across successive calls in your connector. For a very basic website whose login procedure simply requires to sent username and password through a POST request, this would look like:
 
 ```javascript
-var options = {
-  method: 'POST',
-  jar: true,
-  url: 'https://subscribe.free.fr/login/login.pl',
-  form: { 
-    pass: requiredFields.password,
-    login: requiredFields.login
-  }
-};
+const loginLayer = function (requiredFields, billInfos, data, next) {
+    var options = {
+        method: 'POST',
+        jar: true,
+        url: 'https://awesomeapp.example.com/login',
+        form: { 
+            username: requiredFields.username,
+            password: requiredFields.password,
+        }
+    };
 
-request(options, function (err, res, body) {
-  // Now we are logged in.
-});
-```
-
-Once you are logged in you can fetch the page on the behalf of the user and parse it to grab his data. You will use `request` to fetch the page and `cheerio` to get the content of the part that interests you. Once again you will have to connect with your browser first. With the Inspector (ctrl+shift+C), you will see which part of the id and classes of the html tag of which the content should be extracted.
-
-```javascript
-var billsToSave = [];
-var url = 'https://adsl.free.fr/liste-factures.pl';
-request.get(url, function (err, res, body) {
-
-  var $ = cheerio.load(body);
-  $('.pane li.bill-line').each(function () {
-    var amount = $('.amount').html();
-    amount = parseFloat(amount.replace(' Euros', ''));
-
-    var month = $(this).find('.date');
-    var date = moment(month.html(), 'YYYYMM');
-
-    billsToSave.push({
-      date: date,
-      amount: amount,
-      vendor: 'Free'
+    request(options, function (err, res, body) {
+        // Now we are logged in
+        // Get useful information from body of logged in page if needed, or proceed to next layer
     });
-  });
-});
+};
 ```
 
-Once you're done with the parsing, you can save the bill data to database.
+Once you are logged in you can fetch the page on the behalf of the user and parse it to grab his data. You will use `request` to fetch the page and `cheerio` to get the content of the part that you are interested in.
+
+Once again, the easiest way to go is to use your browser and a normal web session first, to identify the relevant elements and the way to fetch the data. Typically, with your browser HTML inspector (`Ctrl + Shift + C` in Firefox), you can put your mouse over the interesting elemnt and see which selectors (such as ids and classes) can help you uniquely identify this item.
+
+Here is a simple example for an imaginary service offering bills:
+```javascript
+const fetchLayer = function (requiredFields, billInfos, data, next) {
+    var billsToSave = [];
+    var url = 'https://awesomeapp.example.com/bills';
+    
+    // Get the page of the bills
+    request.get(url, function (err, res, body) {
+        var $ = cheerio.load(body);
+        
+        // For each bill line in the page
+        $('.bill-line').each(function () {
+            // Get the amount as a float
+            var amount = $('.amount').html();
+            amount = parseFloat(amount.replace(' Euros', ''));
+
+            // Get the date
+            var month = $(this).find('.date');
+            var date = moment(month.html(), 'YYYYMM');
+
+            // Get any other data you might be interested in
+            // ...
+
+            billsToSave.push({
+                date: date,
+                amount: amount,
+                vendor: 'AwesomeApp'
+            });
+        });
+    });
+};
+```
+
+Once you are done with the parsing, you can save the data to database.
+
 
 ### Request an API
 
