@@ -167,7 +167,7 @@ Each operational layer is a function that should have a predefined signature, wi
 <dt>entries</dt>
 <dd>Object to store information related to entries to store into the cozy. This object is passed through all operation layers.</dd>		    
 <dt>data</dt>
-<dd>Object to store raw information retrieved from the target website. This object is passed through all operation layers.</dd>
+<dd>Object to store raw information retrieved from the target website. This object is passed through all operation layers and can be used to pass some non-entries information between layers.</dd>
 <dt>next</dt>
 <dd>The function to call when it's time to call the next layer. The operation ends when this function is called.</dd>
 </dl>
