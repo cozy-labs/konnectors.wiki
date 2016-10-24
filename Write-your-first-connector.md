@@ -23,6 +23,7 @@ You can check that your filename follows the convention with [cozy-slug](https:/
 
 ```js
 var slugify = require('cozy-slug');
+var expect = require('expect');
 expect(FILENAME_OF_YOUR_CONNECTOR).to.be.eql(slugify(NAME_OF_YOUR_CONNECTOR));
 ```
 
