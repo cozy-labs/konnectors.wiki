@@ -250,9 +250,9 @@ For more information on the scraping of a webpage, how to query a JSON API, etc,
 
 #### Common layers
 
-Many operations are common to most of the connectors. That's why we created common layers that can be reused in several connectors.
+Many operations are common to most of the connectors. That's why we created common layers that can be reused in several connectors. You should use them as much as you can.
 
-Common layers can be required from the [`lib`](https://github.com/cozy-labs/konnectors/tree/master/server/lib) directory. They act a little bit differently than other layers. When you require them you import a function that will generate the layer that will be used. 
+Common layers can be required from the [`lib`](https://github.com/cozy-labs/konnectors/tree/master/server/lib) directory. They act a little bit differently than other layers. When you require them you import a function that will generate the layer that will be used, which is why you need to write custom wrappers around them. 
 
 ```javascript
 const filterExisting = require('../lib/filter_existing');
@@ -261,27 +261,64 @@ const linkBankOperation = require('../lib/link_bank_operation');
 
 // ...
 
+/**
+ * customFilterExisting
+ *
+ * Custom wrapper around filterExisting layer, to use the connector own logger.
+ */
+function customFilterExisting(requiredFields, entries, data, next) {
+    filterExisting(myKonnector.logger, Bill) (requiredFields, entries, data, next);
+}
+
+/**
+ * customSaveDataAndFile
+ *
+ * Custom wrapper around saveDataAndFile layer, to use the connector own logger.
+ */
+function customSaveDataAndFile(requiredFields, entries, data, next) {
+    const fileOptions = {
+        vendor: 'MyVendor',
+        dateFormat: 'YYYYMMDD'
+    };
+    
+    saveDataAndFile(
+        myKonnector.logger, Bill, fileOptions, ['bill']
+    ) (requiredFields, entries, data, next);
+}
+
+/**
+ * customLinkBankOperation
+ *
+ * Custom wrapper around linkBankOperation layer, to use the connector own logger.
+ */
+function customLinkBankOperation (requiredFields, entries, data, next) {
+    linkBankOperation({
+        log: myKonnector.logger,
+        model: Bill,
+        identifier: 'MyVendor',
+        minDateDelta: 4,
+        maxDateDelta: 20,
+        amountDelta: 0.1
+    }) (requiredFields, entries, data, next);
+}
+
 const myKonnector = baseKonnector.createNew({
   // ...
   fetchOperation: [
     logIn,
     parsePage,
     // Read ahead for a description of these common layers
-    // TODO filterExisting(log, PhoneBill),
-    // TODO saveDataAndFile(log, PhoneBill, 'bouygues', ['facture']),
-    // TODO linkBankOperation({
-      log: log,
-      model: Bill,
-      identifier: 'bouyg',
-      minDateDelta: 4,
-      maxDateDelta: 20,
-      amountDelta: 0.1
-    })
+    customFilterExisting,
+    customSaveDataAndFile,
+    customLinkBankOperation
   ]
 });
 
 module.exports = myKonnector;
 ```
+
+Note that you can put several same layers operations in your `fetchOperation` array (typically, sequences of a fetching function, a `filterExisting` call and a `saveDataAndFile` call to fetch, filter and save multiple entries types (phone bills and internet bills typically, from the same provider).
+
 
 Here is a complete list of available common layers.
 
@@ -291,6 +328,8 @@ Here is a complete list of available common layers.
 
 It requires that the `entries` object has a `fetched` attribute which is an array of fetched data to save. It will build a `filtered` field which will be an array of data that will contain only data that are not currently stored in the database. It checks for data existence through the data attribute.
 
+This layer **should** be used anytime you need to filter entries.
+
 ###### Parameters
 
 * `log`: a `printit` logger. See the [printit documentation](https://github.com/cozy/printit#it-began-with-a-consolelog) for details
@@ -299,7 +338,7 @@ It requires that the `entries` object has a `fetched` attribute which is an arra
 *Example*
 
 ```javascript
-filterExisting(log, Bill)  // Filter entries to keep only Bill objects
+filterExisting(log, Bill);  // Filter entries to keep only Bill objects
 ```
 
 ##### **saveDataAndFile**
@@ -321,24 +360,28 @@ This layer will persist data as a Cozy document for each entries listed in the `
 
 ```javascript
 // Save Github bills with a github suffix and a bill tag
-saveDataAndFile(log, Bill, 'github', ['bill']))
+const fileOptions = {
+    vendor: 'MyVendor',
+    dateFormat: 'YYYYMMDD'
+};
+saveDataAndFile(log, Bill, fileOptions, ['bill']));
 ```
 
 ##### linkBankOperation
 
 ###### Action
 
-> ⚠️ This section is still being written
-
-This layer is **specific** to **bill** data. It takes entries stored in the `fetched` field of the `entries` object. Then for each entry it will look for an operation that could match this entry. Once found, it attaches a binary to the bank operation. It's the same binary that is attached to the corresponding file object. 
+This layer is **specific** to **Bill** data. It takes entries stored in the `fetched` field of the `entries` object. Then for each entry it will look for an operation that could match this entry. Once found, it attaches a binary to the bank operation. It's the same binary that is attached to the corresponding file object. 
 
 The criteria to find a matching operation are:
 
 * Operation label should contain one of the identifiers given in parameter.
-* The date should be between (bill date - dateDelta) and (bill date + dateDelta). Where dateDelta is given as a parameter and is in days.
-* The amount should be between (bill amount - amountDelta) and (bill amount + amountDelta). Where amountDelta is given as a parameter.
+* The date should be between (bill date - `dateDelta`) and (bill date + `dateDelta`). Where `dateDelta` is given as a parameter and is in days.
+* The amount should be between (bill amount - `amountDelta`) and (bill amount + `amountDelta`). Where `amountDelta` is given as a parameter.
 
 ###### Parameters
+
+You should pass parameters as an object whose keys are:
 
 * `log`: a `printit` logger. See the [printit documentation](https://github.com/cozy/printit#it-began-with-a-consolelog) for details
 * `model`: a model object to check for.
@@ -363,12 +406,12 @@ linkBankOperation({
 
 To translate the description (or any other field) of your connector, you will need to add a locale key in each of the files in `client/app/locales`.
 
-The key is `konnector description slug` where [*slug* is your connector's filename](#filename-nomenclature).
+The key is `konnector description SLUG` where [*SLUG* is your connector's slug](#filename-nomenclature).
 
 Example:
 
 ```
-'konnector description myawesomewebsite': 'Download all your bills from MyAwesomeWebsite Free. This konnector requires the Files application to store the bill PDF files.'
+'konnector description myawesomewebsite': 'Download all your bills from MyAwesomeWebsite. This konnector requires the Files application to store the bill PDF files.'
 ```
 
 
