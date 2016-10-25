@@ -40,6 +40,8 @@ $ coffee dev_tools.coffee -h
     -d, --delete <docType>      Delete documents for given model.
     -c, --columns <columns>     Set column names for data table.
     -w, --widths <widths>       Set widths for data table columns.
+    -l, --list                  List the slugs of all available konnectors
+
 ```
 
 
