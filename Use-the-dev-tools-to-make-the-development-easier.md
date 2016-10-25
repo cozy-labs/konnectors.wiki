@@ -11,6 +11,8 @@ _Note_: you can also use the locally installed CoffeeScript runtime (you need to
 $ ./node_modules/.bin/coffee dev_tools.coffee [...]
 ```
 
+Examples on this page will use the "freemobile" connector. Of course, you should replace it with your own connector :)
+
 ## Before using the dev tools
 
 * Ensure a data-system is running on your system
