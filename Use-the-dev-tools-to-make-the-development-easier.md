@@ -41,7 +41,6 @@ $ coffee dev_tools.coffee -h
     -c, --columns <columns>     Set column names for data table.
     -w, --widths <widths>       Set widths for data table columns.
     -l, --list                  List the slugs of all available konnectors
-
 ```
 
 
@@ -65,12 +64,40 @@ Then, you can get the status of your Konnectors install.
 
 ```
 $ coffee dev_tools --status
+
+Moment Timezone 0.5.3 was already loaded with data from 2016c
+[2016-10-25 15:31:16:634] warn - Fields variable undefined, use current one instead.
+{ slug: 'ameli',
+  accounts: [],
+  fields: 
+   { login: 'text',
+     password: 'password',
+     bank_identifier: 'string',
+     folderPath: 'folder' },
+  lastSuccess: undefined,
+  lastImport: undefined,
+  isImporting: false,
+  importInterval: 'none',
+  importErrorMessage: null }
+*******************************************************************************
+...
 ```
 
 Or get the status from a single connector:
 
 ```
-$ coffee dev_tools.coffee --status CONNECTOR
+$ coffee dev_tools.coffee --status freemobile
+Moment Timezone 0.5.3 was already loaded with data from 2016c
+[2016-10-25 15:32:09:586] warn - Fields variable undefined, use current one instead.
+{ slug: 'freemobile',
+  accounts: [],
+  fields: { login: 'text', password: 'password', folderPath: 'folder' },
+  lastSuccess: undefined,
+  lastImport: undefined,
+  isImporting: false,
+  importInterval: 'none',
+  importErrorMessage: null }
+*******************************************************************************
 ```
 
 This will list all available fields for this connector, and dump status (last success etc).
@@ -81,13 +108,28 @@ This will list all available fields for this connector, and dump status (last su
 Once you checked your connector is working and fields are correctly listed, you can set some values for these fields:
 
 ```
-$ coffee dev_tools.coffee --change CONNECTOR --fields login:example@cozy.io,password:******
+$ coffee dev_tools.coffee --change freemobile --fields login:12345678,password:foobar,folderPath:
+info - Konnector dev tool | Changing fields for freemobile with login:12345678,password:foobar,folderPath:.
+Moment Timezone 0.5.3 was already loaded with data from 2016c
+info - Konnector dev tool | Fields were successfully changed for freemobile
+Note: only fields described in the connector file are stored.
 ```
 
 and check that they are indeed taken into account and saved in database:
 
 ```
-$ coffee dev_tools.coffee --status CONNECTOR
+$ coffee dev_tools.coffee --status freemobile
+Moment Timezone 0.5.3 was already loaded with data from 2016c
+[2016-10-25 15:33:21:700] warn - Fields variable undefined, use current one instead.
+{ slug: 'freemobile',
+  accounts: [ { login: '12345678', folderPath: '' } ],
+  fields: { login: 'text', password: 'password', folderPath: 'folder' },
+  lastSuccess: undefined,
+  lastImport: undefined,
+  isImporting: false,
+  importInterval: 'none',
+  importErrorMessage: null }
+*******************************************************************************
 ```
 
 
