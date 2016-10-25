@@ -165,7 +165,7 @@ Each operational layer is a function that should have a predefined signature, wi
 <dt>requiredFields</dt>
 <dd>Values given by the user for each field listed in the description</dd>	    
 <dt>entries</dt>
-<dd>Object to store information related to entries to store into the cozy. This object is passed through all operation layers.</dd>		    
+<dd>Object to store information related to entries to store into the cozy. This object is passed through all operation layers. `entries.fetched` is meant to store fetched entries and `entries.filtered` is meant to store the filtered entries to save in the database.</dd>		    
 <dt>data</dt>
 <dd>Object to store raw information retrieved from the target website. This object is passed through all operation layers and can be used to pass some non-entries information between layers.</dd>
 <dt>next</dt>
