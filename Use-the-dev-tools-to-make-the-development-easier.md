@@ -137,6 +137,8 @@ Moment Timezone 0.5.3 was already loaded with data from 2016c
 
 ## Import
 
+And finally, you can trigger an import for this connector:
+
 ```
 $ coffee dev_tools.coffee --import freemobile
 [...]
@@ -155,8 +157,14 @@ Moment Timezone 0.5.3 was already loaded with data from 2016c
 *******************************************************************************
 ```
 
+(`status` command is here to ensure that the `import` operation did work)
 
-## Check data
+
+## Explore fetched data
+
+**TODO**
+
+Then, you can explore the fetched data using the `show` argument.
 
 ```
 $ coffee dev_tools.coffee --show bill --columns vendor,date,amount --widths 20,20,10
@@ -164,6 +172,8 @@ $ coffee dev_tools.coffee --show bill --columns vendor,date,amount --widths 20,2
 
 
 ## Reset
+
+**TODO**
 
 ```
 $ coffee dev_tools.coffee --delete bill
