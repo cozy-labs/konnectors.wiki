@@ -93,7 +93,7 @@ const Bill = require('../models/bill');
     <dd>array of operations to perform in order to fetch data on the target website. The operations are listed in the order they should be applied</dd>
 
    <dt>customView</dt>
-   <dd>_⚠️ This section is still being written_</dd>
+   <dd>Some HTML that should be displayed on the connector configuration page. This is typically useful if you need to handle OAuth2 negociation and provide a link to the user to authorize the connector.</dd>
 </dl>
 
 In our example connector, the base description would be:
