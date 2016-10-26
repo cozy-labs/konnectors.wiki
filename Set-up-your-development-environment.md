@@ -69,6 +69,14 @@ $ sudo npm install -g cozy-data-system-dev
 ```
 $ cozy-data-system-dev
 ```
+You will get some messages like this:
+```
+[2016-10-26 21:33:17:995] warn - indexer | Last index sequence was not found. If no document is indexed yet, it's ok.
+In other cases, there is probably an error with the data-system indexer.
+[2016-10-26 21:33:17:995] warn - indexer | Last index sequence was not found. If no document is indexed yet, it's ok.
+In other cases, there is probably an error with the data-system indexer. 
+```
+And it's OK :-)
 
 ### Konnectors Source
 
