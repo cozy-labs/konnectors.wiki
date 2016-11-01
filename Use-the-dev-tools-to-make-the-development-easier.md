@@ -60,6 +60,9 @@ _Note_: You may get a bunch of
 
 when running the `init` command. This simply means the model in database has some fields which are not replicated in the model defined in Konnectors, and you can simply ignore it as long as you did not touch anything model related.
 
+
+_Note_: It is safe to `init` multiple times. The following `init` calls will only add new connectors, and won't do anything to previously existing ones. That means that if you update an existing connector definition, running `init` again won't update it, and you should clear the database first.
+
 ## Status
 
 Then, you can get the status of your Konnectors install.
