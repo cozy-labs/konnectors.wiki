@@ -288,3 +288,7 @@ Moment Timezone 0.5.3 was already loaded with data from 2016c
 45 rows
 *******************************************************************************
 ```
+
+## Testing your connector within Konnectors UI
+
+**TODO**
