@@ -174,13 +174,15 @@ $ coffee dev_tools.coffee --show bill --columns vendor,date,amount --widths 20,2
 ```
 
 
-## Reset
+## Delete
 
 **TODO**
 
 ```
 $ coffee dev_tools.coffee --delete bill
 ```
+
+Note that a call to `--delete` will only delete items of the specified model. That is `--delete bill` will only delete bill and will leave any eventual `file` model associated to bills. You should then remove them as well, using `--delete file` if you want to remove anything.
 
 
 ## List
