@@ -71,13 +71,10 @@ The application needs a definition for your Konnector, composed of:
 <dl>
     <dt>name<dt>
     <dd>the displayed name of the Konnector</dd>
-
     <dt>vendorLink</dt>
     <dd>the website of the vendor related to the konnector. A link to the website is displayed to the user so that he can check he is providing the good credentials. This link is just displayed for info and not used at all for any fetching operation</dd>
-
     <dt>models</dt>
     <dd>An array of models used by the konnector. In any case, we just link previously declared models to the connector. For more information about models, head over to <a href="https://dev.cozy.io/#main-document-types">the Cozy developer documentation</a>. A list of available models in Konnectors is available <a href="https://github.com/cozy-labs/konnectors/tree/master/server/models">here</a>.
-
 For each model you need, don't forget to require them, example:
 <pre class="highlight highlight-source-js">
 <code>
@@ -85,13 +82,10 @@ const Bill = require('../models/bill');
 </code>
 </pre>
     </dd>
-
     <dt>fields</dt>
     <dd>map of fields offered to the user for configuration of this connector (see below for a detailed list of available fields types)</dd>
-
     <dt>fetchOperations</dt>
     <dd>array of operations to perform in order to fetch data on the target website. The operations are listed in the order they should be applied</dd>
-
    <dt>customView</dt>
    <dd>Some HTML that should be displayed on the connector configuration page. This is typically useful if you need to handle OAuth2 negociation and provide a link to the user to authorize the connector.</dd>
 </dl>
