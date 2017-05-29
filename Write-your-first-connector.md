@@ -121,10 +121,8 @@ Here is a list of all the available fields type for your connector:
 <dl>
     <dt>text</dt>
     <dd>simple plain text field</dd>
-
     <dt>password</dt>
     <dd>hidden text field</dd>
-
     <dt>folder</dt>
     <dd>selection box to chose a folder from the file application (required to save downloaded files)</dd>
 </dl>
